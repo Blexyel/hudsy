@@ -39,9 +39,8 @@ public class Utils {
 
   // do this at some point (possibly with server integration (aka. packets))
   public static float getTPS(Minecraft client) {
-    double tpsServer = TpsPayloadReceiver.tps();
-    SSUPayloadReceiver.supported();
-    if (SSUPayloadReceiver.supported) {
+    double tpsServer = TpsPayloadReceiver.getTps();
+    if (SSUPayloadReceiver.isSupported()) {
       return (float) tpsServer;
     }
     if (client != null && client.level != null) {

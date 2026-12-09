@@ -9,7 +9,6 @@ import java.util.Map;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.util.Mth;
 import wtf.blexyel.hudsy.config.Config;
 
 public class Renderstuff {
@@ -37,8 +36,8 @@ public class Renderstuff {
             coordsx,
             coordsy,
             coordsz);
-    String chunkcoordsx = String.valueOf((int) client.player.chunkPosition().x());
-    String chunkcoordsz = String.valueOf((int) client.player.chunkPosition().z());
+    String chunkcoordsx = String.valueOf(client.player.chunkPosition().x());
+    String chunkcoordsz = String.valueOf(client.player.chunkPosition().z());
     String chunkcoords =
         String.format(
             Config.chunkcolor ? "Chunk: §c%s §9%s" : "Chunk: %s %s", chunkcoordsx, chunkcoordsz);
@@ -129,7 +128,7 @@ public class Renderstuff {
       GuiGraphicsExtractor graphics, Minecraft client, String text, int y, int color) {
     int sliderValue = Config.horizontalpos;
 
-    sliderValue = Mth.clamp(sliderValue, 0, 100);
+    sliderValue = Math.clamp(sliderValue, 0, 100);
 
     int scaledWidth = client.getWindow().getGuiScaledWidth();
     int textWidth = client.font.width(text);

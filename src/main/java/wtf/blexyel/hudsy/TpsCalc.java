@@ -15,7 +15,7 @@ public class TpsCalc {
       long deltaMs = now - lastAnchorMs;
       if (deltaMs < 5000) {
         double tps = (serverWorldTime - lastServerWorldTime) / (deltaMs / 1000.0);
-        tps = Math.max(0.0, Math.min(20.0, tps));
+        tps = Math.clamp(tps, 0.0, 20.0);
         estimatedTps += (tps - estimatedTps) * SMOOTHING;
       } else {
         estimatedTps = 20.0;
