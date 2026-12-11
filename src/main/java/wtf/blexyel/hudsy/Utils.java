@@ -1,8 +1,10 @@
 package wtf.blexyel.hudsy;
 
+import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.core.BlockPos;
+import wtf.blexyel.hudsy.network.HistoricalTpsPayloadReceiver;
 import wtf.blexyel.hudsy.network.SSUPayloadReceiver;
 import wtf.blexyel.hudsy.network.TpsPayloadReceiver;
 
@@ -40,6 +42,9 @@ public class Utils {
   // do this at some point (possibly with server integration (aka. packets))
   public static float getTPS(Minecraft client) {
     double tpsServer = TpsPayloadReceiver.getTps();
+    // unused for now
+    List<Float> historicalTpsServer = HistoricalTpsPayloadReceiver.getHistoricalTps();
+
     if (SSUPayloadReceiver.isSupported()) {
       return (float) tpsServer;
     }
