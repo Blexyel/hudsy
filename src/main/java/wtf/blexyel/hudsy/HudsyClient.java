@@ -13,7 +13,8 @@ public class HudsyClient implements ClientModInitializer {
   @Override
   public void onInitializeClient() {
     PayloadTypeRegistry.clientboundPlay().register(TpsPayload.TYPE, TpsPayload.CODEC);
-    PayloadTypeRegistry.clientboundPlay().register(HistoricalTpsPayload.TYPE, HistoricalTpsPayload.CODEC);
+    PayloadTypeRegistry.clientboundPlay()
+        .register(HistoricalTpsPayload.TYPE, HistoricalTpsPayload.CODEC);
     PayloadTypeRegistry.clientboundPlay().register(SSUPayload.TYPE, SSUPayload.CODEC);
     TpsPayloadReceiver.register();
     HistoricalTpsPayloadReceiver.register();
